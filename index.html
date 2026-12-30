@@ -80,16 +80,17 @@ section{padding:5.5rem 0}
 
 /* TEAM */
 .team{background:var(--sky2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
-.person{border:2px solid var(--line);padding:1.2rem;background:var(--sky)}
-.person .ph{aspect-ratio:1;background:repeating-linear-gradient(135deg,var(--violet) 0 12px,var(--sky2) 12px 24px);display:grid;place-items:center;font:900 4rem var(--display);color:var(--line);margin-bottom:1rem}
-.person h3{font-size:1.8rem}
-.person p{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
-img.ph{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:none}
+.crew{display:grid;grid-template-columns:1.450fr 0.699fr;gap:1.2rem;align-items:start}
+.team figure{margin:0}
+.team img{display:block;width:100%;height:auto}
+.titles{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:245fr 180fr 185fr 260fr}
+.titles li{border-top:4px solid var(--warn);padding:.7rem .3rem 0;text-align:center;font-weight:600;font-size:.95rem;line-height:1.35}
+.titles li:nth-child(even){border-top-color:var(--hail)}
+.titles.solo{grid-template-columns:1fr}
 
 footer{padding:4rem 0 5rem;border-top:4px solid var(--warn)}
 footer .big{font:900 clamp(2.4rem,8vw,6rem)/.95 var(--display)}
-@media (max-width:760px){.problem{grid-template-columns:1fr}.cta.ghost{margin:.8rem 0 0}}
+@media (max-width:760px){.problem{grid-template-columns:1fr}.cta.ghost{margin:.8rem 0 0}.crew{grid-template-columns:1fr;gap:2rem}.titles li{font-size:.72rem;padding-inline:.15rem}.toad{width:55%;justify-self:center}.titles.solo li{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ footer .big{font:900 clamp(2.4rem,8vw,6rem)/.95 var(--display)}
   </div>
 </header>
 
-<div class="bulletin" aria-hidden="true"><div>BUILD IN PROGRESS &nbsp;///&nbsp; 2 CAMERAS &nbsp;///&nbsp; 15 MINUTE FLIGHT TARGET &nbsp;///&nbsp; AI TRAINED ON REAL DISASTER DATA &nbsp;///&nbsp; ZERO TORNADOES BUSTED SO FAR &nbsp;///&nbsp; BUILD IN PROGRESS &nbsp;///&nbsp; 3 CAMERAS &nbsp;///&nbsp; 15 MINUTE FLIGHT TARGET &nbsp;///&nbsp; AI TRAINED ON REAL DISASTER DATA &nbsp;///&nbsp; ZERO TORNADOES BUSTED SO FAR</div></div>
+<div class="bulletin" aria-hidden="true"><div>BUILD IN PROGRESS &nbsp;///&nbsp; 2 CAMERAS &nbsp;///&nbsp; 15 MINUTE FLIGHT TARGET &nbsp;///&nbsp; AI TRAINED ON REAL DISASTER DATA &nbsp;///&nbsp; ZERO TORNADOES BUSTED SO FAR &nbsp;///&nbsp; BUILD IN PROGRESS &nbsp;///&nbsp; 2 CAMERAS &nbsp;///&nbsp; 15 MINUTE FLIGHT TARGET &nbsp;///&nbsp; AI TRAINED ON REAL DISASTER DATA &nbsp;///&nbsp; ZERO TORNADOES BUSTED SO FAR</div></div>
 
 <section class="wrap" id="problem">
   <h2>Not all storm damage is tornado damage.</h2>
@@ -134,8 +135,8 @@ footer .big{font:900 clamp(2.4rem,8vw,6rem)/.95 var(--display)}
   <h2>Build log</h2>
   <p>Project Progression</p>
   <ol>
-    <li class="done"><h3>Research and planning</h3><time>September 2026</time><p>Mapped the parts list, flight setup, and legal requirements.</p></li>
-    <li class="now"><h3>CAD and parts</h3><time>In progress</time><p>3D modeling the frame and ordering parts.</p></li>
+    <li class="now"><h3>Research and planning</h3><time>In progress since September 2026</time><p>Working out the parts list, flight setup, and legal requirements.</p></li>
+    <li class="now"><h3>CAD and parts</h3><time>In progress</time><p>3D modeling the frame and buying parts.</p></li>
     <li><h3>First motor spin</h3><time>Coming up</time><p>Motors tested one at a time.</p></li>
     <li><h3>First hover</h3><time>Coming up</time><p>Radio-controlled flight with the Pixhawk.</p></li>
     <li><h3>Cameras and live video</h3><time>Coming up</time><p>Pi, cameras, and Wi‑Fi link to the ground station.</p></li>
@@ -146,12 +147,23 @@ footer .big{font:900 clamp(2.4rem,8vw,6rem)/.95 var(--display)}
 <section class="team" id="team">
   <div class="wrap">
     <h2>The team</h2>
-    <div class="grid">
-      <div class="person"><img class="ph" src="images/Aarav.jpg" alt="Aarav" width="600" height="600"><h3>Aarav</h3><p>Project manager and website developer</p></div>
-      <div class="person"><img class="ph" src="images/Nayan.jpeg" alt="Nayan" width="600" height="600"><h3>Nayan</h3><p>Lead researcher</p></div>
-      <div class="person"><img class="ph" src="images/Rowan.jpeg" alt="Rowan" width="600" height="600"><h3>Rowan</h3><p>Hardware expert</p></div>
-      <div class="person"><img class="ph" src="images/Tath.jpg" alt="Tath" width="600" height="600"><h3>Tath</h3><p>Head of software engineering and drone AI expert</p></div>
-      <div class="person"><img class="ph" src="images/toad.png" alt="Toad" width="600" height="600"><h3>Toad</h3><p>AI</p></div>
+    <div class="crew">
+      <figure>
+        <img src="images/Teamphoto.jpeg" alt="The four Tornado Buster team members standing side by side" width="870" height="600">
+        <figcaption>
+          <!-- Same left-to-right order as the photo -->
+          <ul class="titles">
+            <li>Lead researcher</li>
+            <li>Hardware expert</li>
+            <li>Project manager and website developer</li>
+            <li>Head of software engineering and drone AI expert</li>
+          </ul>
+        </figcaption>
+      </figure>
+      <figure class="toad">
+        <img src="images/toad.png" alt="Toad, in a flat cap and long coat" width="330" height="472">
+        <figcaption><ul class="titles solo"><li>Toad, AI</li></ul></figcaption>
+      </figure>
     </div>
   </div>
 </section>
